@@ -1,0 +1,17 @@
+# FILE OVERVIEW
+# When Docker builds the image it first copies the project folder into the build.
+# This file lists what should NOT be copied, like a "do not pack" list when moving
+# house. Leaving these out keeps the build fast and stops secrets and junk from
+# ending up inside the image.
+
+# Git history is large and not needed to compile the program.
+.git
+# Local secrets (passwords, keys). These must never be baked into an image.
+.env
+# Documentation is for humans, the server does not need it.
+*.md
+# The build recipe itself and this list are read by Docker, not by the program.
+Dockerfile
+.dockerignore
+# Windows executables compiled locally. The image builds its own fresh binary.
+*.exe

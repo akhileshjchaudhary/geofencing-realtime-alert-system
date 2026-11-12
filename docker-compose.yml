@@ -1,0 +1,36 @@
+name: geofence-tracker
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: geofence
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-geofence_dev}
+      POSTGRES_DB: geofence
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geofence -d geofence"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://geofence:${POSTGRES_PASSWORD:-geofence_dev}@db:5432/geofence?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      LOCATION_RATE_PER_SEC: ${LOCATION_RATE_PER_SEC:-20}
+      LOCATION_RATE_BURST: ${LOCATION_RATE_BURST:-40}
+    ports:
+      - "${API_PORT:-8080}:8080"
+
+volumes:
+  db-data:
