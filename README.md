@@ -11,14 +11,12 @@ live WebSocket alerts the moment a vehicle enters or exits a zone.
 
 ## Links
 
-> Fill these in before submitting.
-
 | Item | Link |
 | --- | --- |
-| Backend Docker image | `docker pull <dockerhub-user>/geofence-backend:latest` |
-| Deployed backend | https://<backend-host> (health check: `/health`) |
-| Deployed frontend | https://<frontend-host> |
-| Video walkthrough (30–45 min) | <unlisted YouTube / Loom / Drive link> |
+| Backend Docker image | [akhileshchaudhary/geofence-backend](https://hub.docker.com/r/akhileshchaudhary/geofence-backend) (`docker pull akhileshchaudhary/geofence-backend:latest`) |
+| Deployed backend | [https://geofencing-backend-isp0.onrender.com](https://geofencing-backend-isp0.onrender.com) (health check: [/health](https://geofencing-backend-isp0.onrender.com/health)) |
+| Deployed frontend | [https://geofencing-realtime-alert-system-ten.vercel.app](https://geofencing-realtime-alert-system-ten.vercel.app) |
+| Video walkthrough (30–45 min) | Pending recording |
 
 ## Quick start
 
